@@ -7,6 +7,24 @@ shelf, for instance — out of the bar.
 
 ## Install
 
+From this checkout, without network access:
+
+```sh
+./install.sh
+```
+
+Or add the public source and let Noctalia manage updates:
+
+```sh
+./install.sh --source
+```
+
+Both do the same two things: install the plugin and enable it. Afterwards add
+**Niri Workspaces** from **Settings → Bar → Add widget**. `./install.sh
+--uninstall` disables and removes the local copy.
+
+The manual route:
+
 ```sh
 noctalia msg plugins source add madmedicnl git https://github.com/madmedicnl/noctalia-niri-workspaces
 noctalia msg plugins enable madmedicnl/niri-workspaces
