@@ -22,10 +22,15 @@ this a dot, that means nothing.
 
 ## Requirements
 
-`niri` on `PATH`. The widget reads workspace state from `niri msg --json
+A niri CLI on `PATH`. The widget reads workspace state from `niri msg --json
 workspaces` and follows it with `niri msg --json event-stream`; the plugin API
 exposes no compositor state. Clicking a dot runs `niri msg action
 focus-workspace`, and scrolling runs `focus-workspace-up` / `-down`.
+
+A fork whose binary has another name — noriwm, for example — sets **Compositor
+command** to that binary (`noriwm`). This is not cosmetic: a CLI older than the
+running compositor can fail when the event stream reaches an event variant it
+does not know, leaving the widget stuck on its startup snapshot.
 
 Noctalia 5.2 or newer (plugin API 32 — the tooltips on the dots and the pill).
 
@@ -60,6 +65,7 @@ Settings live in **Settings → Plugins**, the gear beside Niri Workspaces.
 
 | Setting | Type | Default | Description |
 | --- | --- | --- | --- |
+| `command` | `string` | `niri` | CLI used for workspace queries and actions. Set to `noriwm` on that fork. |
 | `hidden` | `string` | `scratch` | Workspace names left out of the bar, comma separated. Case does not matter. |
 | `hide_empty` | `bool` | `true` | Draw nothing for a workspace with no windows. The focused one is always drawn. |
 | `dot_size` | `int` | `7` | Dot diameter in logical pixels. |
@@ -74,9 +80,10 @@ Colours are palette roles, so they follow the theme; a hex value pins one.
 
 ## Notes
 
-- Workspace state is one `niri msg --json workspaces` snapshot at load, again
-  every 60 seconds as a self-heal, and `niri msg --json event-stream` for live
-  updates. Only `niri` is spawned; nothing else, no network, no files written.
+- Workspace state is one `msg --json workspaces` snapshot at load, again every
+  60 seconds as a self-heal, and `msg --json event-stream` for live updates.
+  Only the configured CLI is spawned; nothing else, no network, no files
+  written.
 - Multi-monitor: each bar shows the workspaces of its own output when the host
   can name it, and falls back to the globally focused workspace otherwise.
 - No app icon is drawn on the focused pill. The built-in Focus Hint style draws

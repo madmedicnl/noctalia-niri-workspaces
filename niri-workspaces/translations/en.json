@@ -1,5 +1,9 @@
 {
   "settings": {
+    "command": {
+      "description": "The niri CLI used to query and control the compositor. Keep niri for stock niri; a fork whose binary is named differently (noriwm) sets its command here.",
+      "label": "Compositor command"
+    },
     "hidden": {
       "description": "Workspace names left out of the bar, comma separated (a scratchpad's shelf, for instance). Lower case is not required. The workspace you are on is still drawn while you are on it.",
       "label": "Hidden workspaces"

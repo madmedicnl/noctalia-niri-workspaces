@@ -13,9 +13,10 @@
 -- palette by role, so they follow the theme.
 --
 -- Workspace data comes from niri's own IPC, the plugin API exposing no
--- compositor state: one `niri msg --json workspaces` snapshot at load and on
--- the slow tick (a self-heal), then `niri msg --json event-stream` for live
--- updates.
+-- compositor state: one `msg --json workspaces` snapshot at load and on the
+-- slow tick (a self-heal), then `msg --json event-stream` for live updates.
+-- `command` defaults to `niri`; a fork with a renamed CLI (noriwm) sets it in
+-- the plugin settings.
 --
 -- Left click a dot  → focus that workspace
 -- Scroll            → the next / previous workspace
@@ -25,6 +26,7 @@ local PILL_HEIGHT: number = 16
 local PILL_RADIUS: number = 8
 local PILL_PADDING: number = 6
 
+local command: string = "niri"
 local hidden: { [string]: boolean } = {}
 local hideEmpty: boolean = true
 local dotSize: number = 7
@@ -42,6 +44,11 @@ local renderedVertical: boolean? = nil
 -- ── Settings ────────────────────────────────────────────────────────────────
 
 local function readConfig()
+	command = noctalia.getConfig("command") or "niri"
+	if command == "" then
+		command = "niri"
+	end
+
 	hidden = {}
 	local list = noctalia.getConfig("hidden") or ""
 	for name in string.gmatch(list, "[^,%s]+") do
@@ -134,7 +141,7 @@ local function focusWorkspace(ws: any)
 	if target == nil then
 		return
 	end
-	noctalia.runAsync("niri msg action focus-workspace " .. tostring(target))
+	noctalia.runAsync(command .. " msg action focus-workspace " .. tostring(target))
 end
 
 local function render()
@@ -240,7 +247,7 @@ local function applyActivated(id: any, focused: boolean)
 end
 
 local function snapshot()
-	noctalia.runAsync("niri msg --json workspaces", function(res)
+	noctalia.runAsync(command .. " msg --json workspaces", function(res)
 		if res.exitCode ~= 0 then
 			return
 		end
@@ -256,7 +263,7 @@ end
 readConfig()
 snapshot()
 
-noctalia.runStream("niri msg --json event-stream", function(line: string)
+noctalia.runStream(command .. " msg --json event-stream", function(line: string)
 	local ev = noctalia.json.decode(line)
 	if type(ev) ~= "table" then
 		return
@@ -281,5 +288,5 @@ end
 
 function onScroll(axis: string, steps: number, startsGesture: boolean)
 	local action: string = (steps > 0) and "focus-workspace-down" or "focus-workspace-up"
-	noctalia.runAsync("niri msg action " .. action)
+	noctalia.runAsync(command .. " msg action " .. action)
 end

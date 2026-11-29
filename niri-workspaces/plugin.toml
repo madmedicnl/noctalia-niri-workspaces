@@ -1,6 +1,6 @@
 id = "madmedicnl/niri-workspaces"
 name = "Niri Workspaces"
-version = "1.0.0"
+version = "1.0.1"
 plugin_api = 32
 author = "madmedicnl"
 license = "MIT"
@@ -13,6 +13,13 @@ tags = ["bar", "indicator", "niri"]
 [[widget]]
 id = "niri-workspaces"
 entry = "widget.luau"
+
+    [[widget.setting]]
+    key             = "command"
+    type            = "string"
+    label_key       = "settings.command.label"
+    description_key = "settings.command.description"
+    default         = "niri"
 
     [[widget.setting]]
     key             = "hidden"

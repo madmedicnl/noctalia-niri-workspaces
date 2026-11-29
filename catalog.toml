@@ -9,7 +9,7 @@
 [[plugin]]
 id           = "madmedicnl/niri-workspaces"
 name         = "Niri Workspaces"
-version      = "1.0.0"
+version      = "1.0.1"
 author       = "madmedicnl"
 license      = "MIT"
 icon         = "layout-grid"
